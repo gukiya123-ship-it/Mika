@@ -24,7 +24,7 @@ import android.util.Log
 import android.view.KeyEvent
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.wangzan101.mika.ChineseUi
+import com.wangzan101.mika.KoreanUi
 import com.wangzan101.mika.core.trigger.TriggerDefinition
 import com.wangzan101.mika.core.trigger.DEEPSEEK_OFF_PEAK_WINDOWS
 import com.wangzan101.mika.core.trigger.ExecutionWindow
@@ -51,7 +51,7 @@ import com.wangzan101.mika.settings.ui.models.use
 
 @RunWith(AndroidJUnit4::class)
 class PlanEditorDialogTest {
-    @get:Rule(order = Int.MIN_VALUE) val chinese = ChineseUi()
+    @get:Rule(order = Int.MIN_VALUE) val chinese = KoreanUi()
     @get:Rule val compose = createComposeRule()
 
     private fun show(original: TriggerDefinition? = null, saved: MutableList<TriggerDefinition>) {
