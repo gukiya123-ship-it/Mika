@@ -1,6 +1,6 @@
 package com.wangzan101.mika.chat.ui
 
-import com.wangzan101.mika.ChineseUi
+import com.wangzan101.mika.KoreanUi
 import com.wangzan101.mika.DeviceTaskState
 import android.app.UiAutomation
 import kotlinx.coroutines.runBlocking
@@ -74,7 +74,7 @@ import com.wangzan101.mika.ui.typeAndSend
  */
 @RunWith(AndroidJUnit4::class)
 class ChatScreenDeviceTest {
-    @get:Rule(order = Int.MIN_VALUE) val chinese = ChineseUi()
+    @get:Rule(order = Int.MIN_VALUE) val chinese = KoreanUi()
 
     @get:Rule val compose = createAndroidComposeRule<MainActivity>()
 
