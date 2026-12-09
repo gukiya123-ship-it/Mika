@@ -1,6 +1,6 @@
 package com.wangzan101.mika.about.ui
 
-import com.wangzan101.mika.ChineseUi
+import com.wangzan101.mika.KoreanUi
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -37,7 +37,7 @@ import com.wangzan101.mika.ui.awaitOne
 
 @RunWith(AndroidJUnit4::class)
 class AboutScreenTest {
-    @get:Rule(order = Int.MIN_VALUE) val chinese = ChineseUi()
+    @get:Rule(order = Int.MIN_VALUE) val chinese = KoreanUi()
 
     @get:Rule val compose = createComposeRule()
 
