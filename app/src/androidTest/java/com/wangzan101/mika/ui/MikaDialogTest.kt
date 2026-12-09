@@ -8,7 +8,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.wangzan101.mika.ChineseUi
+import com.wangzan101.mika.KoreanUi
 import com.wangzan101.mika.ui.components.MikaNoticeDialog
 import com.wangzan101.mika.ui.theme.MikaTheme
 import org.junit.Assert.assertTrue
@@ -18,7 +18,7 @@ import org.junit.runner.RunWith
 
 @RunWith(AndroidJUnit4::class)
 class MikaDialogTest {
-    @get:Rule(order = Int.MIN_VALUE) val chinese = ChineseUi()
+    @get:Rule(order = Int.MIN_VALUE) val chinese = KoreanUi()
     @get:Rule val compose = createComposeRule()
 
     @Test
