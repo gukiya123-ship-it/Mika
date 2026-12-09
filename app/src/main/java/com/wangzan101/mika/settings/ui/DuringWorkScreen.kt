@@ -89,6 +89,7 @@ fun DuringWorkScreen(
                 MikaSwitch(autonomous, onAutonomous, Modifier.testTag("work-autonomous"))
             }
         }
+        HotwordSection()
         GroupCard {
             ListRow(
                 MikaIcons.Sun, stringResource(R.string.settings_keep_on), first = true,
