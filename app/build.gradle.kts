@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -16,7 +18,7 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.wangzan101.mika"
+        applicationId = "com.maka.agent"
         minSdk = 29
         targetSdk = 35
         versionCode = 58
@@ -70,7 +72,25 @@ android {
     // 评测任务集(仓库根目录 eval/tasks)打进测试包的 assets,真机评测跑器从那里读题
     sourceSets.getByName("androidTest").assets.srcDir(rootProject.file("eval/tasks"))
 
+    // 고정 서명 키: maka.properties(저장소에 올리지 않음)가 있으면 release를 그 키로 서명한다.
+    // CI에는 파일이 없으므로 unsigned로 빌드되고, 서명은 내려받은 뒤 apksigner로 한다.
+    val makaSigning = rootProject.file("maka.properties")
+    signingConfigs {
+        if (makaSigning.exists()) {
+            create("maka") {
+                val props = Properties().apply { makaSigning.inputStream().use { load(it) } }
+                storeFile = rootProject.file(props.getProperty("storeFile"))
+                storePassword = props.getProperty("storePassword")
+                keyAlias = props.getProperty("keyAlias")
+                keyPassword = props.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
+        // release: 고정 키가 있으면 그것으로, 없으면 unsigned(CI에서 내려받아 서명).
+        if (makaSigning.exists()) getByName("release") { signingConfig = signingConfigs.getByName("maka") }
+        // 진짜 별도 앱: 원본 Mika와 패키지가 겹치지 않는다. devInstall은 그 위에 .dev를 붙인다.
         // 真机验收时并排安装,保留发行版和用户数据;默认构建标识不变。
         if (providers.gradleProperty("devInstall").isPresent) getByName("debug") {
             applicationIdSuffix = ".dev"
