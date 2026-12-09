@@ -118,6 +118,13 @@ jobs:
         run: |
           set -euo pipefail
           ./gradlew :core:test --tests '*PromptSurface*' -PupdateSnapshots --stacktrace
+          ./gradlew updateReadme --stacktrace || true
+          for f in README.md docs/readme/README.zh-CN.md; do
+            echo "===GOLDEN FILE: $f"
+            base64 -w 0 "$f"
+            echo
+            echo "===END GOLDEN FILE"
+          done
           for f in $(find core/src/test/resources/prompt-surface -name '*.txt' | sort); do
             echo "===GOLDEN FILE: $f"
             base64 -w 0 "$f"
