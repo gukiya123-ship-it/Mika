@@ -38,7 +38,7 @@ class ToolGroupsTest {
     private val chatOnly = listOf(
         "wait", "ask_user", "request_confirmation", "end_not_done",
         "phone_system_command", "phone_list_apps", "phone_launch_app", "phone_take_user_app", "phone_set_alarm", "phone_set_timer", "phone_add_calendar_event",
-        "phone_calendar_bulk_insert", "web_navigate", "web_read_page", "run_command",
+        "phone_calendar_bulk_insert", "clipboard_read", "clipboard_write", "web_navigate", "web_read_page", "run_command",
     )
 
     @Test fun chatOnlyGetsBaseAndEntries() {
