@@ -11,7 +11,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.wangzan101.mika.ChineseUi
+import com.wangzan101.mika.KoreanUi
 import com.wangzan101.mika.R
 import com.wangzan101.mika.teach.TeachNotice
 import com.wangzan101.mika.ui.theme.MikaTheme
@@ -27,7 +27,7 @@ import com.wangzan101.mika.teach.ui.TeachSummaryView
 
 @RunWith(AndroidJUnit4::class)
 class TeachScreenTest {
-    @get:Rule(order = Int.MIN_VALUE) val chinese = ChineseUi()
+    @get:Rule(order = Int.MIN_VALUE) val chinese = KoreanUi()
 
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
 
