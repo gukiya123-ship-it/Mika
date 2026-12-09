@@ -3,13 +3,16 @@
 import base64
 import subprocess
 
-paths = subprocess.run(["git", "status", "--porcelain", "--", "core/src/test/resources"],
-                       capture_output=True, text=True).stdout.split("\n")
-for line in paths:
-    line = line.strip()
-    if not line:
+status = subprocess.run(["git", "status", "--porcelain"], capture_output=True, text=True)
+print("== git status rc=%d" % status.returncode)
+print(status.stdout[:4000] or "(empty)")
+print(status.stderr[:1000])
+print("== changed resource files")
+
+paths = [l[3:] for l in status.stdout.split("\n") if l.strip().startswith(" M") or l.strip().startswith("??") or l.strip().startswith("M ")]
+for path in paths:
+    if not path.startswith("core/src/test/resources/"):
         continue
-    path = line[3:]
     try:
         data = open(path, "rb").read()
     except OSError:
