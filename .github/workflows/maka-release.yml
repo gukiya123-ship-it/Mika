@@ -1,7 +1,7 @@
 name: Maka Release APK
 
 # Maka(확장 빌드)의 릴리스 APK를 만든다. 서명 키는 저장소에 두지 않으므로 여기서는 unsigned로 만들고,
-# 내려받은 뒤 고정 릴리스 키스토어로 서명해 배포한다(서명 절차는 README.MAKA.md 참고).
+# 내려받은 뒤 고정 릴리스 키스토어로 서명해 배포한다(절차는 docs/maka.md).
 on:
   workflow_dispatch:
   push:
@@ -74,15 +74,53 @@ jobs:
         with:
           cache-provider: basic
       - name: Core and app unit tests
-        run: ./gradlew :core:test :app:testDebugUnitTest --stacktrace
-      - name: Upload test reports on failure
-        if: failure()
-        uses: actions/upload-artifact@v4
+        shell: bash
+        run: |
+          set +e
+          ./gradlew :core:test :core:repoTest :app:testDebugUnitTest --continue --stacktrace
+          code=$?
+          echo "gradle exit $code"
+          for f in $(find core/build/test-results app/build/test-results -name '*.xml' 2>/dev/null); do
+            if grep -q "<failure" "$f"; then
+              echo "===FAILURES $f"
+              grep -o 'testcase name="[^"]*" classname="[^"]*"' "$f" | head -40
+              grep -A4 "<failure" "$f" | head -80
+            fi
+          done
+          exit $code
+      - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: maka-test-results
           path: |
-            core/build/test-results/test/
-            app/build/test-results/testDebugUnitTest/
-            app/build/reports/tests/testDebugUnitTest/
+            core/build/test-results/
+            app/build/test-results/
           if-no-files-found: ignore
           retention-days: 7
+
+  goldens:
+    name: Refresh prompt goldens
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-provider: basic
+      - name: Regenerate prompt surface snapshots
+        shell: bash
+        run: |
+          set -euo pipefail
+          ./gradlew :core:test --tests '*PromptSurface*' -PupdateSnapshots --stacktrace
+          for f in $(find core/src/test/resources/prompt-surface -name '*.txt' | sort); do
+            echo "===GOLDEN FILE: $f"
+            base64 -w 0 "$f"
+            echo
+            echo "===END GOLDEN FILE"
+          done
