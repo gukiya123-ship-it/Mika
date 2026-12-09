@@ -63,8 +63,6 @@ internal fun filterLanguages(query: String): List<AppLanguage> {
         val tag = l.tag?.lowercase().orEmpty()
         name.contains(q) || tag.contains(q) || when (l) {
             AppLanguage.System -> "system follow 跟随系统"
-            AppLanguage.SimplifiedChinese -> "chinese 简体中文 中文"
-            AppLanguage.TraditionalChinese -> "chinese 繁體中文 繁体中文 中文"
             AppLanguage.English -> "english 英文 英语"
             AppLanguage.Japanese -> "japanese 日本語 日文 日语"
             AppLanguage.Korean -> "korean 한국어 韩文 韩语"
