@@ -24,6 +24,8 @@ receiver	com.wangzan101.mika.setup.PairingCodeReceiver
 receiver	com.wangzan101.mika.task.ExternalScheduleReceiver
 receiver	com.wangzan101.mika.task.TriggerAlarmReceiver
 receiver	com.wangzan101.mika.teach.TeachReceiver
+receiver	com.wangzan101.mika.widget.QuickAskWidget
+receiver	com.wangzan101.mika.widget.TodayBriefWidget
 service	com.wangzan101.mika.a11y.MikaAccessibilityService
 service	com.wangzan101.mika.assist.MikaRecognitionService
 service	com.wangzan101.mika.assist.MikaVoiceInteractionService
@@ -33,6 +35,7 @@ service	com.wangzan101.mika.calls.CallStandbyService
 service	com.wangzan101.mika.calls.MikaInCallService
 service	com.wangzan101.mika.capsule.CapsuleTileService
 service	com.wangzan101.mika.discord.DiscordService
+service	com.wangzan101.mika.hotword.HotwordService
 service	com.wangzan101.mika.mcp.McpService
 service	com.wangzan101.mika.proactive.NoticeListenerService
 service	com.wangzan101.mika.sandbox.SandboxService
@@ -42,3 +45,4 @@ service	com.wangzan101.mika.task.TaskService
 service	com.wangzan101.mika.telegram.TelegramService
 service	com.wangzan101.mika.voicecall.VoiceCallService
 service	com.wangzan101.mika.wechat.WechatService
+service	com.wangzan101.mika.widget.QuickAskTileService
