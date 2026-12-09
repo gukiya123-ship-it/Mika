@@ -15,7 +15,7 @@ import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.wangzan101.mika.ChineseUi
+import com.wangzan101.mika.KoreanUi
 import com.wangzan101.mika.R
 import com.wangzan101.mika.calls.*
 import com.wangzan101.mika.ui.theme.MikaTheme
@@ -30,7 +30,7 @@ import org.junit.runner.RunWith
 @RunWith(AndroidJUnit4::class)
 class CallLiveContextUiTest {
     private val compose = createAndroidComposeRule<ComponentActivity>()
-    @get:Rule val rules: TestRule = RuleChain.outerRule(ChineseUi()).around(compose)
+    @get:Rule val rules: TestRule = RuleChain.outerRule(KoreanUi()).around(compose)
     private val active = CallRuntimeState(callId = "synthetic-call", phase = CallPhase.ACTIVE,
         aiActive = true, canHangUp = true, canTakeOver = true)
 
