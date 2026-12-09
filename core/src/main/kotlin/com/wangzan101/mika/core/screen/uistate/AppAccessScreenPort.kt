@@ -93,6 +93,8 @@ class AppAccessScreenPort(
     override suspend fun snapshot() = observed { inner.snapshot() }
     override suspend fun peek() = observed { inner.peek() }
     override suspend fun screenshotPng() = checked { inner.screenshotPng() }
+    /** 클립보드는 지금 앞에 있는 App에서 복사한 값일 수 있으므로 화면을 읽는 것과 같이 본다. */
+    override suspend fun clipboardRead() = checked { inner.clipboardRead() }
     override suspend fun readVisibleText() = checked { inner.readVisibleText() }
     override suspend fun frameGrid() = checked { inner.frameGrid() }
     override suspend fun skipScan(thorough: Boolean, ids: List<String>) = checked { inner.skipScan(thorough, ids) }
@@ -122,6 +124,8 @@ class AppAccessScreenPort(
     override suspend fun back() = checked { inner.back() }
     override suspend fun pressKey(keyCode: Int) = checked { inner.pressKey(keyCode) }
     override suspend fun setWheel(ref: String, snapshotId: String, value: String) = checked { inner.setWheel(ref, snapshotId, value) }
+    /** 클립보드에 쓰는 것도 기기 상태를 바꾸는 일이라 같은 경계를 지난다. */
+    override suspend fun clipboardWrite(text: String) = checked { inner.clipboardWrite(text) }
 
     // ---------- 等待与事件 ----------
     override suspend fun waitStable(timeoutMs: Long) = checked { inner.waitStable(timeoutMs) }
