@@ -229,6 +229,11 @@ interface ScreenPort {
     /** 读一屏但不登记编号(模型手里的 ref 不受影响);不可逆判定用。 */
     suspend fun peek(): ScreenSnapshot = snapshot()
     suspend fun screenshotPng(): ByteArray?
+    /** 지금 클립보드에 있는 글; 포트가 클립보드를 읽지 못하면 null. */
+    suspend fun clipboardRead(): String? = null
+
+    /** 글을 클립보드에 넣는다. 넣었으면 true, 포트가 지원하지 않으면 false. */
+    suspend fun clipboardWrite(text: String): Boolean = false
     /** 可选的本机文字识别；null 表示当前画面不可读或端口没有 OCR。 */
     suspend fun readVisibleText(): List<VisibleTextLine>? = null
     suspend fun tapRef(ref: String, snapshotId: String): ActionResult
