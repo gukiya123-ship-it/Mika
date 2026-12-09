@@ -448,6 +448,7 @@ fun ChatScreen(
                 },
             ) {
                 if (emptyConversation) {
+                    item("otp") { LatestOtpCard() }
                     item("empty") {
                         EmptyState(ui.conversationId, Modifier.fillParentMaxHeight(), reduceMotion = reduceMotion, fieldFocused = composerFocused, onPick = pickTask)
                     }
