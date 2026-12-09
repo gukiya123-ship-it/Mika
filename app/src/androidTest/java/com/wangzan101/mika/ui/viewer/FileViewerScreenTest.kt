@@ -1,6 +1,6 @@
 package com.wangzan101.mika.ui.viewer
 
-import com.wangzan101.mika.ChineseUi
+import com.wangzan101.mika.KoreanUi
 import com.wangzan101.mika.R
 import android.content.ClipboardManager
 import android.net.Uri
@@ -26,7 +26,7 @@ import java.io.File
 
 @RunWith(AndroidJUnit4::class)
 class FileViewerScreenTest {
-    @get:Rule(order = Int.MIN_VALUE) val chinese = ChineseUi()
+    @get:Rule(order = Int.MIN_VALUE) val chinese = KoreanUi()
 
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
 
