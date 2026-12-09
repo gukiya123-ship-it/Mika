@@ -22,8 +22,6 @@ import java.util.Locale
  */
 enum class AppLanguage(val tag: String?, val speechTag: String?) {
     System(null, null),
-    SimplifiedChinese("zh-Hans", "zh-CN"),
-    TraditionalChinese("zh-Hant", "zh-TW"),
     Arabic("ar", "ar-MA"),
     Persian("fa", "fa-IR"),
     English("en", "en-US"),
@@ -95,7 +93,8 @@ enum class AppLanguage(val tag: String?, val speechTag: String?) {
             if (tag.isNullOrEmpty()) return System
             val l = Locale.forLanguageTag(tag)
             val code = modernCode(l.language)
-            if (code == "zh") return if (l.script.ifEmpty { likelyScript(tag) } == "Hant") TraditionalChinese else SimplifiedChinese
+            // 중국어 UI는 없앴다: 중국어권 기기에서는 한국어 기본 화면을 보여 준다.
+            if (code == "zh") return Korean
             return entries.firstOrNull { it.tag != null && it.language == code } ?: English
         }
 
