@@ -822,6 +822,8 @@ class MikaApp : Application(), WebOwner, SandboxOwner, TaskEnvironment.Owner, Ph
         // 内置浏览器:设了代理才给 WebView 设上(读设置要解密,放到后台;没设代理不为此加载 WebView)
         scope.launch(Dispatchers.IO) { runCatching { com.wangzan101.mika.cap.web.WebProxy.apply(this@MikaApp) } }
         t.step("capsule") { capsule.start() }
+        // 호출어 대기: 켜 두었으면 앱이 시작될 때 마이크 대기를 다시 연다(부팅·업데이트 뒤에도).
+        t.step("hotword") { runCatching { com.wangzan101.mika.hotword.HotwordService.sync(this) } }
         // 内置助手的真实现,并开始看着助手(Mika 进程起来后,还活着的助手会自己交接 Binder)
         t.step("shell manager") { phone.shellManager.start() }
         // 连接一可用就补上默认打开的几项能力
