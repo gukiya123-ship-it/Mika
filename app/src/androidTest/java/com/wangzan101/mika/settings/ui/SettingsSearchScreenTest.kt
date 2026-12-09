@@ -19,7 +19,7 @@ import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.unit.dp
 import androidx.test.espresso.Espresso
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.wangzan101.mika.ChineseUi
+import com.wangzan101.mika.KoreanUi
 import com.wangzan101.mika.core.device.shell.BuiltinShellStatus
 import com.wangzan101.mika.settings.AccessibilityState
 import com.wangzan101.mika.settings.SystemStatus
@@ -39,7 +39,7 @@ import org.junit.runner.RunWith
 /** 设置首页的搜索:按界面语言(这里是简体中文)的标题找,点结果去对应的页,能力不在的入口不出现。 */
 @RunWith(AndroidJUnit4::class)
 class SettingsSearchScreenTest {
-    @get:Rule(order = Int.MIN_VALUE) val chinese = ChineseUi()
+    @get:Rule(order = Int.MIN_VALUE) val chinese = KoreanUi()
 
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
 
@@ -85,7 +85,7 @@ class SettingsSearchScreenTest {
     }
 
     @Test
-    fun englishKeysDoNotMatchInAChineseUi() {
+    fun englishKeysDoNotMatchInAKoreanUi() {
         home()
         compose.onNodeWithTag("settings-search-input").performTextInput("Scheduled")
         compose.onNodeWithTag("settings-search-empty").assertIsDisplayed()
