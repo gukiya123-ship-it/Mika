@@ -55,9 +55,10 @@ class OnDeviceLanguageTest {
     }
 
     @Test
-    fun chineseScriptFromRegion() {
-        assertEquals(AppLanguage.TraditionalChinese, OnDeviceLanguage.appLanguageFor(Locale("zh", "HK")))
-        assertEquals(AppLanguage.SimplifiedChinese, OnDeviceLanguage.appLanguageFor(Locale("zh", "CN")))
-        assertEquals(AppLanguage.SimplifiedChinese, OnDeviceLanguage.appLanguageFor(Locale.forLanguageTag("zh-Hans-TW")))
+    fun chineseRegionsFallBackToKorean() {
+        // 중국어 화면은 없앴다: 중국어권 기기에서는 한국어로 간다.
+        assertEquals(AppLanguage.Korean, OnDeviceLanguage.appLanguageFor(Locale("zh", "HK")))
+        assertEquals(AppLanguage.Korean, OnDeviceLanguage.appLanguageFor(Locale("zh", "CN")))
+        assertEquals(AppLanguage.Korean, OnDeviceLanguage.appLanguageFor(Locale.forLanguageTag("zh-Hans-TW")))
     }
 }
