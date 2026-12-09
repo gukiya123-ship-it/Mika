@@ -1,6 +1,6 @@
 package com.wangzan101.mika.task.ui
 
-import com.wangzan101.mika.ChineseUi
+import com.wangzan101.mika.KoreanUi
 import com.wangzan101.mika.DeviceTaskState
 import android.content.Context
 import androidx.compose.ui.test.ExperimentalTestApi
@@ -40,7 +40,7 @@ import com.wangzan101.mika.ui.MainActivity
 @OptIn(ExperimentalTestApi::class)
 @RunWith(AndroidJUnit4::class)
 class RunTimelineDeviceTest {
-    @get:Rule(order = Int.MIN_VALUE) val chinese = ChineseUi()
+    @get:Rule(order = Int.MIN_VALUE) val chinese = KoreanUi()
 
     @get:Rule val compose = createAndroidComposeRule<MainActivity>()
 
