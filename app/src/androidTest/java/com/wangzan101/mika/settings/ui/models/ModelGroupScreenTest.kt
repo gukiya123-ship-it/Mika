@@ -16,7 +16,7 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.wangzan101.mika.ChineseUi
+import com.wangzan101.mika.KoreanUi
 import com.wangzan101.mika.core.model.Capabilities
 import com.wangzan101.mika.core.model.GroupMember
 import com.wangzan101.mika.core.model.ListedModel
@@ -36,7 +36,7 @@ import org.junit.runner.RunWith
 /** 模型组编辑页:空成员态、成员行图标操作、添加成员弹窗的筛选。 */
 @RunWith(AndroidJUnit4::class)
 class ModelGroupScreenTest {
-    @get:Rule(order = Int.MIN_VALUE) val chinese = ChineseUi()
+    @get:Rule(order = Int.MIN_VALUE) val chinese = KoreanUi()
 
     @get:Rule val compose = createComposeRule()
 
