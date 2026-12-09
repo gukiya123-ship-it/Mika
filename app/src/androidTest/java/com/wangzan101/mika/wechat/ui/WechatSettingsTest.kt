@@ -11,7 +11,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.test.platform.app.InstrumentationRegistry
-import com.wangzan101.mika.ChineseUi
+import com.wangzan101.mika.KoreanUi
 import com.wangzan101.mika.core.cap.wechat.WechatAccount
 import com.wangzan101.mika.settings.KeyCipher
 import com.wangzan101.mika.ui.theme.MikaTheme
@@ -27,7 +27,7 @@ import java.util.UUID
 import com.wangzan101.mika.ui.clickInDialog
 
 class WechatSettingsTest {
-    @get:Rule(order = Int.MIN_VALUE) val chinese = ChineseUi()
+    @get:Rule(order = Int.MIN_VALUE) val chinese = KoreanUi()
     @get:Rule val compose = createComposeRule()
     private val context = InstrumentationRegistry.getInstrumentation().targetContext
     private val dir = File(context.cacheDir, "wechat-settings-ui-${UUID.randomUUID()}")
