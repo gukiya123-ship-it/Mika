@@ -9,7 +9,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.wangzan101.mika.ChineseUi
+import com.wangzan101.mika.KoreanUi
 import com.wangzan101.mika.core.cap.phone.OperatingPace
 import com.wangzan101.mika.settings.FeatureFlags
 import com.wangzan101.mika.settings.ui.AppPaceScreen
@@ -24,7 +24,7 @@ import java.util.UUID
 
 @RunWith(AndroidJUnit4::class)
 class AppPaceScreenTest {
-    @get:Rule(order = Int.MIN_VALUE) val chinese = ChineseUi()
+    @get:Rule(order = Int.MIN_VALUE) val chinese = KoreanUi()
     @get:Rule val compose = createComposeRule()
 
     private val createdPrefs = mutableListOf<String>()
