@@ -2,7 +2,7 @@ package com.wangzan101.mika.hotword
 
 import android.content.Context
 import android.content.SharedPreferences
-import com.wangzan101.mika.core.hotword.HotwordWords
+import com.wangzan101.mika.core.device.HotwordWords
 
 /**
  * 호출어 설정: 켜고 끄기, 부르는 말들, 반응 방식.
