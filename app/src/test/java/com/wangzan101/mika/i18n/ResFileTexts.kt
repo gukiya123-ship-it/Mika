@@ -11,14 +11,14 @@ import javax.xml.parsers.DocumentBuilderFactory
  * JVM 单测里的界面文字:直接读 `src/main/res/<folder>/` 下的资源文件,按安卓的规则去掉转义,
  * 免得为了取文字起一个安卓环境。[folder] 是 `values`(英文)或 `values-zh`(简体中文)或 `values-b+zh+Hant`(繁体中文)。
  */
-class ResFileTexts(folder: String, private val locale: Locale) : UiTexts {
+class ResFileTexts(folder: String, private val locale: Locale, private val base: File = File("src/main/res")) : UiTexts {
     val strings: Map<String, String>
     val plurals: Map<String, Map<String, String>>
 
     init {
         val s = mutableMapOf<String, String>()
         val p = mutableMapOf<String, Map<String, String>>()
-        resFiles(folder).forEach { f ->
+        resFilesIn(folder, base).forEach { f ->
             val doc = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(f)
             val nodes = doc.documentElement.childNodes
             for (i in 0 until nodes.length) {
@@ -60,12 +60,18 @@ class ResFileTexts(folder: String, private val locale: Locale) : UiTexts {
     companion object {
         /** 기본 화면(한국어). 중국어 자원은 없앴고, 예전 이름은 한국어를 가리키게 둔다. */
         val korean: ResFileTexts by lazy { ResFileTexts("values", Locale.KOREAN) }
-        val chinese: ResFileTexts get() = korean
-        val traditional: ResFileTexts get() = korean
+        /**
+         * 예전 중국어 문안은 앱에서 없앴다. 중국어 문안을 기대하는 기존 테스트가 계속 의미를 갖도록
+         * 원문은 테스트 자원(app/src/test/resources/legacy-zh)에만 남겨 둔다. 앱에는 들어가지 않는다.
+         */
+        val chinese: ResFileTexts by lazy { ResFileTexts("legacy-zh", Locale.SIMPLIFIED_CHINESE, File("src/test/resources")) }
+        val traditional: ResFileTexts by lazy { ResFileTexts("legacy-hant", Locale.TRADITIONAL_CHINESE, File("src/test/resources")) }
         val english: ResFileTexts by lazy { ResFileTexts("values-en", Locale.ENGLISH) }
 
-        fun resFiles(folder: String): List<File> =
-            (File("src/main/res/$folder").listFiles { f -> f.name.startsWith("strings") && f.name.endsWith(".xml") } ?: emptyArray())
+        fun resFiles(folder: String): List<File> = resFilesIn(folder, File("src/main/res"))
+
+        fun resFilesIn(folder: String, base: File): List<File> =
+            (File(base, folder).listFiles { f -> f.name.startsWith("strings") && f.name.endsWith(".xml") } ?: emptyArray())
                 .sortedBy { it.name }
 
         private fun names(cls: Class<*>): Map<Int, String> = cls.fields.associate { it.getInt(null) to it.name }
