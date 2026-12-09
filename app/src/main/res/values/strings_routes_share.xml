@@ -1,27 +1,27 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="routes_import">Import a route</string>
-    <string name="routes_list">Routes</string>
-    <string name="routes_share">Share route</string>
-    <string name="routes_share_failed">Couldn’t share</string>
-    <string name="routes_step_count">Steps: %1$d</string>
-    <string name="routes_step_target">%1$s “%2$s”</string>
-    <string name="routes_import_hint">Paste a route someone shared with you, or pick the shared file.</string>
-    <string name="routes_import_read">Read</string>
-    <string name="routes_import_paste">Paste from clipboard</string>
-    <string name="routes_import_pick_file">Pick file</string>
-    <string name="routes_import_read_failed">Couldn’t read this file</string>
-    <string name="routes_import_clipboard_empty">The clipboard has no text</string>
-    <string name="routes_import_not_route">This isn’t a route shared from Mika. Paste the whole shared text, or pick the shared file.</string>
-    <string name="routes_import_unsupported">This route comes from a different version of Mika that this version can’t read. Update Mika and try again.</string>
-    <string name="routes_import_invalid">This route is incomplete or was changed, so it can’t be imported:\n%1$s</string>
-    <string name="routes_import_add">Add this route</string>
-    <string name="routes_import_phrase">When it’s used</string>
-    <string name="routes_import_apps">Apps involved</string>
-    <string name="routes_import_privacy">A route only records which app and what to tap. Once added, Mika follows it when you ask for the same thing, still checking the screen at every step.</string>
-    <string name="routes_import_duplicate_title">You already have this route</string>
-    <string name="routes_import_duplicate_body">“%1$s” is already in your routes. Replace it, or save a copy?</string>
-    <string name="routes_import_overwrite">Replace</string>
-    <string name="routes_import_save_copy">Save a copy</string>
-    <string name="routes_imported">Added route “%1$s”</string>
+    <string name="routes_import">경로 가져오기</string>
+    <string name="routes_list">경로</string>
+    <string name="routes_share">경로 공유</string>
+    <string name="routes_share_failed">공유할 수 없습니다</string>
+    <string name="routes_step_count">%1$d단계</string>
+    <string name="routes_step_target">%1$s \"%2$s\"</string>
+    <string name="routes_import_hint">공유받은 경로를 붙여넣거나 공유된 파일을 선택하세요.</string>
+    <string name="routes_import_read">읽기</string>
+    <string name="routes_import_paste">클립보드에서 붙여넣기</string>
+    <string name="routes_import_pick_file">파일 선택</string>
+    <string name="routes_import_read_failed">이 파일을 읽을 수 없습니다</string>
+    <string name="routes_import_clipboard_empty">클립보드에 텍스트가 없습니다</string>
+    <string name="routes_import_not_route">Maka에서 공유한 경로가 아닙니다. 공유 내용을 모두 붙여넣거나 공유된 파일을 선택하세요.</string>
+    <string name="routes_import_unsupported">다른 버전의 Maka에서 만든 경로라 이 버전에서는 읽을 수 없습니다. Maka를 업데이트한 뒤 다시 시도하세요.</string>
+    <string name="routes_import_invalid">이 경로는 불완전하거나 변경되어 가져올 수 없습니다:\n%1$s</string>
+    <string name="routes_import_add">이 경로 추가</string>
+    <string name="routes_import_phrase">사용하는 때</string>
+    <string name="routes_import_apps">관련 앱</string>
+    <string name="routes_import_privacy">경로에는 어느 앱에서 어디를 탭하는지만 기록됩니다. 추가하면 같은 일을 요청할 때 Maka가 이 경로대로 하고, 단계마다 화면을 확인합니다.</string>
+    <string name="routes_import_duplicate_title">같은 경로가 이미 있습니다</string>
+    <string name="routes_import_duplicate_body">\"%1$s\" 경로가 이미 있습니다. 덮어쓸까요, 사본으로 저장할까요?</string>
+    <string name="routes_import_overwrite">덮어쓰기</string>
+    <string name="routes_import_save_copy">사본으로 저장</string>
+    <string name="routes_imported">경로 \"%1$s\"을(를) 추가했습니다</string>
 </resources>
