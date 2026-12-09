@@ -34,8 +34,8 @@ Maka는 오픈소스 Mika(Apache-2.0, wangzan101/Mika)를 바탕으로 만든 �
 
 ```bash
 keytool -genkeypair -keystore maka-release.jks -alias maka -keyalg RSA -keysize 2048 -validity 10000
-zipalign -p -f 4 app-release-unsigned.apk Maka-unsigned-aligned.apk
-apksigner sign --ks maka-release.jks --ks-key-alias maka --out Maka-enhanced.apk Maka-unsigned-aligned.apk
+zipalign -p -f 4 built-unsigned.apk aligned.apk
+apksigner sign --ks maka-release.jks --ks-key-alias maka --out enhanced.apk aligned.apk
 ```
 
 versionCode를 올려 빌드하면 같은 키로 서명된 새 APK가 기존 Maka를 덮어쓰기 업데이트합니다.
