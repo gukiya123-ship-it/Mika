@@ -28,7 +28,8 @@ class MemoryRequestsTest {
     }
 
     @Test fun languages() {
-        assertEquals(listOf("zh", "en", "ja", "ko", "ru", "es", "pt", "tr", "ar", "fa", "vi", "id"), MemoryRequests.languages)
+        // 중국어 UI는 없앴다(중국어권 기기에서도 한국어 화면).
+        assertEquals(listOf("en", "ja", "ko", "ru", "es", "pt", "tr", "ar", "fa", "vi", "id"), MemoryRequests.languages)
     }
 
     @Test fun japanese() {
