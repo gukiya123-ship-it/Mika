@@ -102,7 +102,6 @@
     <string name="about_mirrors_testing">Testing…</string>
     <string name="about_mirrors_test_ok">Works for update checks.</string>
     <string name="about_mirrors_test_fail">Update checks can’t use this mirror. Downloads may still work.</string>
-    <string name="about_mirrors_count" translatable="false">%1$d</string>
     <string name="licenses_gpl_source_offer">PRoot (GPL-2.0-or-later) and talloc (LGPL-3.0-or-later) ship inside the Maka package as separate programs; Maka does not link to them. Their complete source, Maka’s patches and build scripts are on Maka’s release page for every version, in mika-&lt;version&gt;-gpl-sources.tar.gz. The tools/sandbox/ folder of the source repository also has the source locations, checksums, patches and build scripts, so you can rebuild them yourself.</string>
     <string name="licenses_runtime_note">The system used to run Python, Node and other programs ships inside the Maka package. It comes from Alpine Linux %1$s; its packages and licenses are listed one by one below. Source for the GPL, LGPL and MPL packages (Alpine’s build recipes and upstream source) is also in mika-&lt;version&gt;-gpl-sources.tar.gz.</string>
     <string name="licenses_alpine_license">Each package’s own license</string>
