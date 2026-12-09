@@ -96,6 +96,22 @@ class AndroidScreen(
     internal val notOpened: (packageName: String, user: Int?) -> Unit = { _, _ -> },
     override val appAccess: com.wangzan101.mika.core.device.access.AppAccessPolicy = com.wangzan101.mika.core.device.access.AppAccessPolicy.ALLOW,
 
+    /** 把工作区里的音频变成可分享的 content URI;为空时这个屏不支持音频分享。 */
+    internal val shareAudioFile: (suspend (path: String) -> ShareableFile?)? = null,
+    /** 把工作区里的图片变成可分享的 content URI;为空时这个屏不支持图片分享。 */
+    internal val shareImageFile: (suspend (path: String) -> ShareableFile?)? = null,
+    /** 把工作区里的视频变成可分享的 content URI;为空时这个屏不支持视频分享。 */
+    internal val shareVideoFile: (suspend (path: String) -> ShareableFile?)? = null,
+    /** 并行任务时:按占用登记,本任务此刻能不能占这个包([user] 那份;null 为本来那份)。只查不占。 */
+    internal val appFree: (packageName: String, user: Int?) -> Boolean = { _, _ -> true },
+    /**
+     * 并行任务时:等别的任务放开这个包,最多那么久;[free] 是完整的判断(别的屏上没有它、登记里也没人占)。
+     * 任务服务据此登记「谁在等谁」、认出互相等,等的时候界面写「等另一个任务用完某 App」。
+     */
+    internal val awaitApp: suspend (packageName: String, user: Int?, timeoutMs: Long, free: suspend () -> Boolean) -> AppWait =
+        { _, _, _, _ -> AppWait.Unsupported },
+) : ScreenPort {
+
     /** 지금 클립보드의 글. 시스템이 백그라운드 읽기를 막거나 비어 있으면 null/빈 문자열. */
     override suspend fun clipboardRead(): String? = withContext(Dispatchers.Main) {
         val cm = runCatching { a11y.getSystemService(ClipboardManager::class.java) }.getOrNull() ?: return@withContext null
@@ -112,22 +128,6 @@ class AndroidScreen(
         val cm = runCatching { a11y.getSystemService(ClipboardManager::class.java) }.getOrNull() ?: return@withContext false
         runCatching { cm.setPrimaryClip(ClipData.newPlainText("Mika", text)) }.isSuccess
     }
-
-    /** 把工作区里的音频变成可分享的 content URI;为空时这个屏不支持音频分享。 */
-    internal val shareAudioFile: (suspend (path: String) -> ShareableFile?)? = null,
-    /** 把工作区里的图片变成可分享的 content URI;为空时这个屏不支持图片分享。 */
-    internal val shareImageFile: (suspend (path: String) -> ShareableFile?)? = null,
-    /** 把工作区里的视频变成可分享的 content URI;为空时这个屏不支持视频分享。 */
-    internal val shareVideoFile: (suspend (path: String) -> ShareableFile?)? = null,
-    /** 并行任务时:按占用登记,本任务此刻能不能占这个包([user] 那份;null 为本来那份)。只查不占。 */
-    internal val appFree: (packageName: String, user: Int?) -> Boolean = { _, _ -> true },
-    /**
-     * 并行任务时:等别的任务放开这个包,最多那么久;[free] 是完整的判断(别的屏上没有它、登记里也没人占)。
-     * 任务服务据此登记「谁在等谁」、认出互相等,等的时候界面写「等另一个任务用完某 App」。
-     */
-    internal val awaitApp: suspend (packageName: String, user: Int?, timeoutMs: Long, free: suspend () -> Boolean) -> AppWait =
-        { _, _, _, _ -> AppWait.Unsupported },
-) : ScreenPort {
     /** 屏还没建时为 -1;只在确认屏已建好之后用。 */
     internal val displayId get() = display.current?.displayId ?: -1
     /** 屏已经建好(不等于打开过 App)。 */
@@ -202,7 +202,15 @@ class AndroidScreen(
     internal suspend fun smsSnapshot(register: Boolean): ScreenSnapshot = capture.smsSnapshot(register)
     internal fun foregroundTaskPackage(): String? = capture.foregroundTaskPackage()
     fun foregroundApps(): Flow<TargetApp> = capture.foregroundApps()
-    override suspend fun screenshotPng(): ByteArray? = StepTimer.measure(StepTimer.Part.Shot) { capture.screenshotPng() }
+    override suspend fun screenshotPng(): ByteArray? = StepTimer.measure(StepTimer.Part.Shot) {
+        val shot = capture.screenshotPng()
+        // 설정에서 격자를 켰으면 모델에 보내기 전에 좌표 격자를 그린다.
+        if (shot != null && com.wangzan101.mika.cap.phone.display.GridOverlay.enabled(a11y)) {
+            com.wangzan101.mika.cap.phone.display.GridOverlay.apply(shot)
+        } else {
+            shot
+        }
+    }
     internal fun frameServable(): Boolean = capture.frameServable()
     internal suspend fun awaitFrameAfter(startedAt: Long) = capture.awaitFrameAfter(startedAt)
     override suspend fun readVisibleText(): List<VisibleTextLine>? = StepTimer.measure(StepTimer.Part.Ocr) { capture.readVisibleText() }
