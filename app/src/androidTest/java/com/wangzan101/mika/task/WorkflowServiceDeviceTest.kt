@@ -3,7 +3,7 @@ package com.wangzan101.mika.task
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.wangzan101.mika.MikaApp
-import com.wangzan101.mika.ChineseUi
+import com.wangzan101.mika.KoreanUi
 import com.wangzan101.mika.cap.phone.a11y.DeviceSupport
 import com.wangzan101.mika.cap.phone.a11y.DeviceSupport.pollUntil
 import com.wangzan101.mika.core.model.*
@@ -18,7 +18,7 @@ import java.util.concurrent.atomic.AtomicInteger
 /** Real TaskService and phone tool; only model responses are deterministic. No external message is sent. */
 @RunWith(AndroidJUnit4::class)
 class WorkflowServiceDeviceTest {
-    @get:Rule(order = Int.MIN_VALUE) val chinese = ChineseUi()
+    @get:Rule(order = Int.MIN_VALUE) val chinese = KoreanUi()
     @Test fun serviceOpensSettingsThenPassesResultToNextStep() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val app = context.applicationContext as MikaApp
