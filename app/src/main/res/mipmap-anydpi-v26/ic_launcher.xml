@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 前景、底色由 tools/brand/build_icons.py 生成;单色层沿用前景,安卓 13+ 主题图标按它着色 -->
+<!-- Maka: 청록 바탕에 M. 주제 아이콘(안드로이드 13+)은 앞면(흰 M)을 단색으로 쓴다. -->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-    <background android:drawable="@color/mika_launcher_background" />
-    <foreground android:drawable="@drawable/mika_launcher_foreground" />
-    <monochrome android:drawable="@drawable/mika_launcher_foreground" />
+    <background android:drawable="@color/maka_launcher_background" />
+    <foreground android:drawable="@drawable/maka_launcher_foreground" />
+    <monochrome android:drawable="@drawable/maka_launcher_foreground" />
 </adaptive-icon>
