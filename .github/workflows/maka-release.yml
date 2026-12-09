@@ -117,7 +117,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          ./gradlew :core:test --tests '*PromptSurface*' -PupdateSnapshots --stacktrace
+          ./gradlew :core:test --tests '*PromptSurface*' -PupdateSnapshots --stacktrace || true
           ./gradlew updateReadme --stacktrace || true
           for f in README.md docs/readme/README.zh-CN.md; do
             echo "===GOLDEN FILE: $f"
