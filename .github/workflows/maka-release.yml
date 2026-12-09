@@ -47,13 +47,25 @@ jobs:
           echo "built: $apk"
           cp "$apk" dist/Maka-enhanced.apk
           (cd dist && sha256sum Maka-enhanced.apk > SHA256SUMS.txt)
+      # 내려받기 프록시가 큰 파일(100MB+)을 413으로 막아서, 34MB 조각으로 나눠 각각 올린다.
+      - name: Split APK for download
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd dist
+          rm -f part-*
+          split -b 34M -d -a 1 Maka-enhanced.apk part-
+          ls -l
       - uses: actions/upload-artifact@v4
-        with:
-          name: Maka-enhanced
-          path: dist/
-          if-no-files-found: error
-          retention-days: 14
-          compression-level: 0
+        with: { name: Maka-part-0, path: dist/part-0, if-no-files-found: error, retention-days: 14, compression-level: 0 }
+      - uses: actions/upload-artifact@v4
+        with: { name: Maka-part-1, path: dist/part-1, if-no-files-found: ignore, retention-days: 14, compression-level: 0 }
+      - uses: actions/upload-artifact@v4
+        with: { name: Maka-part-2, path: dist/part-2, if-no-files-found: ignore, retention-days: 14, compression-level: 0 }
+      - uses: actions/upload-artifact@v4
+        with: { name: Maka-part-3, path: dist/part-3, if-no-files-found: ignore, retention-days: 14, compression-level: 0 }
+      - uses: actions/upload-artifact@v4
+        with: { name: Maka-part-4, path: dist/part-4, if-no-files-found: ignore, retention-days: 14, compression-level: 0 }
 
   tests:
     name: Unit tests
