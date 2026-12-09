@@ -113,6 +113,12 @@ object ProviderPresets {
         // 列模型接口写明每个模型能不能调用工具、看图和上下文长度
         ProviderPreset("Mistral", ProviderConfig.Kind.OpenAiCompat, "https://api.mistral.ai/v1", caps(vision = true, context = 128_000), familyTokens = listOf("mistral")),
         ProviderPreset("Groq", ProviderConfig.Kind.OpenAiCompat, "https://api.groq.com/openai/v1", caps(context = 128_000)),
+        // 사용자 요청: CheaperInference(OpenAI 호환). 모델 ID는 gpt-6.1-terra / gpt-6.1-terra-fast.
+        // 키는 앱에 넣지 않는다: 사용자가 설정에서 직접 넣는다.
+        ProviderPreset(
+            "CheaperInference", ProviderConfig.Kind.OpenAiCompat, "https://api.cheaperinference.com/v1",
+            caps(vision = true, context = 400_000), familyTokens = listOf("gpt-6.1-terra"),
+        ),
         // Cloudflare Workers AI: OpenAI 兼容端点,地址中的 {account_id} 需替换为用户的 Cloudflare 账户 ID
         ProviderPreset("Cloudflare Workers AI", ProviderConfig.Kind.OpenAiCompat, "https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1", caps(vision = true, context = 128_000), familyTokens = listOf("llama-3.3", "gpt-oss", "llama-4", "llama", "gemma", "mistral"), urlEditable = true),
         // 自己机器上跑的:地址是本机的默认端口,跑在电脑上时改成电脑的局域网地址;不要 Key
