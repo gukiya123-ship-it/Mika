@@ -19,7 +19,7 @@ import android.speech.SpeechRecognizer
 import android.util.Log
 import com.wangzan101.mika.MainActivityRef
 import com.wangzan101.mika.R
-import com.wangzan101.mika.core.hotword.HotwordWords
+import com.wangzan101.mika.core.device.HotwordWords
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
