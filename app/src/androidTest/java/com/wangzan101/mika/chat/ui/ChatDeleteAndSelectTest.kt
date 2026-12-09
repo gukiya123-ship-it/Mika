@@ -1,6 +1,6 @@
 package com.wangzan101.mika.chat.ui
 
-import com.wangzan101.mika.ChineseUi
+import com.wangzan101.mika.KoreanUi
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertCountEquals
@@ -55,7 +55,7 @@ import java.util.UUID
  */
 @RunWith(AndroidJUnit4::class)
 class ChatDeleteAndSelectTest {
-    @get:Rule(order = Int.MIN_VALUE) val chinese = ChineseUi()
+    @get:Rule(order = Int.MIN_VALUE) val chinese = KoreanUi()
 
     @get:Rule val compose = createComposeRule()
 
