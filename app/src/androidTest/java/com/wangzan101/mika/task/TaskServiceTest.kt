@@ -2,7 +2,7 @@ package com.wangzan101.mika.task
 
 import com.wangzan101.mika.cap.phone.shell.AudioMuteLedger
 import org.junit.Rule
-import com.wangzan101.mika.ChineseUi
+import com.wangzan101.mika.KoreanUi
 import com.wangzan101.mika.DeviceTaskState
 import android.app.Notification
 import android.app.NotificationManager
@@ -50,7 +50,7 @@ import kotlinx.coroutines.runBlocking
  */
 @RunWith(AndroidJUnit4::class)
 class TaskServiceTest {
-    @get:Rule(order = Int.MIN_VALUE) val chinese = ChineseUi()
+    @get:Rule(order = Int.MIN_VALUE) val chinese = KoreanUi()
 
     private val context: Context = InstrumentationRegistry.getInstrumentation().targetContext
     private lateinit var shell: IMikaShell
