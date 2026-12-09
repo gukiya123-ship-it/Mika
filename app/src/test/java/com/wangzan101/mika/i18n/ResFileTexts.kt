@@ -58,9 +58,11 @@ class ResFileTexts(folder: String, private val locale: Locale) : UiTexts {
     private val fallback: ResFileTexts? = if (folder == "values") null else english
 
     companion object {
-        val chinese by lazy { ResFileTexts("values-zh", Locale.SIMPLIFIED_CHINESE) }
-        val traditional by lazy { ResFileTexts("values-b+zh+Hant", Locale.TRADITIONAL_CHINESE) }
-        val english: ResFileTexts by lazy { ResFileTexts("values", Locale.ENGLISH) }
+        /** 기본 화면(한국어). 중국어 자원은 없앴고, 예전 이름은 한국어를 가리키게 둔다. */
+        val korean: ResFileTexts by lazy { ResFileTexts("values", Locale.KOREAN) }
+        val chinese: ResFileTexts get() = korean
+        val traditional: ResFileTexts get() = korean
+        val english: ResFileTexts by lazy { ResFileTexts("values-en", Locale.ENGLISH) }
 
         fun resFiles(folder: String): List<File> =
             (File("src/main/res/$folder").listFiles { f -> f.name.startsWith("strings") && f.name.endsWith(".xml") } ?: emptyArray())
