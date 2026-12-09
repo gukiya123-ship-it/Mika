@@ -91,7 +91,8 @@ internal object MemoryRequests {
 
 
     private val zhEn = Phrases(
-        languages = listOf("zh", "en"),
+        // 중국어 UI는 없앴다(중국어권 기기에서도 한국어 화면). 문장 패턴은 그대로 둔다.
+        languages = listOf("en"),
         save = SAVE_REQUEST,
         recallQuestion = RECALL_QUESTION,
         saveNegation = SAVE_NEGATION,
