@@ -6,7 +6,7 @@ import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.wangzan101.mika.ChineseUi
+import com.wangzan101.mika.KoreanUi
 import com.wangzan101.mika.MikaApp
 import com.wangzan101.mika.core.run.record.RunEvent
 import com.wangzan101.mika.record.RunStore
@@ -27,7 +27,7 @@ import com.wangzan101.mika.task.ui.RunTimelineViewModel
 
 @RunWith(AndroidJUnit4::class)
 class OtlpSendDeviceTest {
-    @get:Rule(order = Int.MIN_VALUE) val chinese = ChineseUi()
+    @get:Rule(order = Int.MIN_VALUE) val chinese = KoreanUi()
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
 
     @Test fun confirmedSendSurvivesCollapseAndActivityRecreation() {
