@@ -10,7 +10,7 @@ import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.*
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.wangzan101.mika.ChineseUi
+import com.wangzan101.mika.KoreanUi
 import com.wangzan101.mika.settings.ProviderStore
 import com.wangzan101.mika.voice.model.VoiceAccountResolver
 import com.wangzan101.mika.voice.model.VoiceAdapterRegistry
@@ -26,7 +26,7 @@ import java.util.UUID
 /** 语音模型目录页:系统模型和能力徽章可见,添加/编辑/删除自己的模型可用。 */
 @RunWith(AndroidJUnit4::class)
 class VoiceCatalogScreenTest {
-    @get:Rule(order = Int.MIN_VALUE) val chinese = ChineseUi()
+    @get:Rule(order = Int.MIN_VALUE) val chinese = KoreanUi()
 
     @get:Rule val compose = createComposeRule()
 
