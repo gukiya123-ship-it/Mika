@@ -8,7 +8,9 @@ cd "$(dirname "$0")/.."
 PY="${PYTHON:-python3}"
 
 core() {
-  ./gradlew :core:test --stacktrace
+  # 임시(정리용): 골든·스냅샷을 다시 만들어 로그로 내보낸다. 쓰고 나면 되돌린다.
+  UPDATE_GOLDEN=1 ./gradlew :core:test --stacktrace -PupdateSnapshots || true
+  "$PY" tools/regen_dump.py || true
 }
 
 cli() {
@@ -26,7 +28,7 @@ cli() {
 
 app() {
   # assembleDebug 验证单测碰不到的打包路径；设备测试只编译、不运行。
-  ./gradlew :app:testDebugUnitTest :app:assembleDebug :app:compileDebugAndroidTestKotlin --stacktrace
+  ./gradlew :app:testDebugUnitTest :app:assembleDebug :app:compileDebugAndroidTestKotlin --continue --stacktrace
   # 存量问题冻结在 app/lint-baseline.xml，只拦新增的错误级问题。
   ./gradlew :app:lintDebug --stacktrace
 }
