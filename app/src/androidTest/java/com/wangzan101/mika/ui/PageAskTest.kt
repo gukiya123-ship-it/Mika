@@ -16,7 +16,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.wangzan101.mika.ChineseUi
+import com.wangzan101.mika.KoreanUi
 import com.wangzan101.mika.browser.PageAskMode
 import com.wangzan101.mika.browser.UserBrowser
 import com.wangzan101.mika.capsule.CapsuleModel
@@ -43,7 +43,7 @@ import com.wangzan101.mika.chat.ui.DrawerConversation
  */
 @RunWith(AndroidJUnit4::class)
 class PageAskTest {
-    @get:Rule(order = Int.MIN_VALUE) val chinese = ChineseUi()
+    @get:Rule(order = Int.MIN_VALUE) val chinese = KoreanUi()
 
     @get:Rule val compose = createComposeRule()
 
