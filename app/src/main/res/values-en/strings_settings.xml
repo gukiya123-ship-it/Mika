@@ -7,17 +7,6 @@
     <string name="language_prompt_confirm">Confirm</string>
     <string name="language_prompt_dismiss">Not now</string>
     <string name="language_system">Follow system</string>
-    <string name="language_english" translatable="false">English</string>
-    <string name="language_japanese" translatable="false">日本語</string>
-    <string name="language_korean" translatable="false">한국어</string>
-    <string name="language_spanish" translatable="false">Español</string>
-    <string name="language_portuguese" translatable="false">Português</string>
-    <string name="language_russian" translatable="false">Русский</string>
-    <string name="language_indonesian" translatable="false">Bahasa Indonesia</string>
-    <string name="language_arabic" translatable="false">العربية</string>
-    <string name="language_persian" translatable="false">فارسی</string>
-    <string name="language_turkish" translatable="false">Türkçe</string>
-    <string name="language_vietnamese" translatable="false">Tiếng Việt</string>
     <string name="settings_language_appearance">Language &amp; appearance</string>
     <string name="settings_personal_start">Open Personal Assistant on launch</string>
     <string name="settings_model">Model</string>
