@@ -1,6 +1,8 @@
 package com.wangzan101.mika.cap.phone.a11y
 
 import com.wangzan101.mika.core.tool.StepTimer
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.Intent
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
@@ -93,6 +95,24 @@ class AndroidScreen(
     /** 启动被拒、没开出来:撤回 [beforeOpen] 提前做的。 */
     internal val notOpened: (packageName: String, user: Int?) -> Unit = { _, _ -> },
     override val appAccess: com.wangzan101.mika.core.device.access.AppAccessPolicy = com.wangzan101.mika.core.device.access.AppAccessPolicy.ALLOW,
+
+    /** 지금 클립보드의 글. 시스템이 백그라운드 읽기를 막거나 비어 있으면 null/빈 문자열. */
+    override suspend fun clipboardRead(): String? = withContext(Dispatchers.Main) {
+        val cm = runCatching { a11y.getSystemService(ClipboardManager::class.java) }.getOrNull() ?: return@withContext null
+        runCatching {
+            if (!cm.hasPrimaryClip()) return@withContext ""
+            val clip = cm.primaryClip ?: return@withContext ""
+            if (clip.itemCount == 0) return@withContext ""
+            clip.getItemAt(0).coerceToText(a11y)?.toString() ?: ""
+        }.getOrNull()
+    }
+
+    /** 클립보드에 글을 넣는다. 시스템이 거부하면 false. */
+    override suspend fun clipboardWrite(text: String): Boolean = withContext(Dispatchers.Main) {
+        val cm = runCatching { a11y.getSystemService(ClipboardManager::class.java) }.getOrNull() ?: return@withContext false
+        runCatching { cm.setPrimaryClip(ClipData.newPlainText("Mika", text)) }.isSuccess
+    }
+
     /** 把工作区里的音频变成可分享的 content URI;为空时这个屏不支持音频分享。 */
     internal val shareAudioFile: (suspend (path: String) -> ShareableFile?)? = null,
     /** 把工作区里的图片变成可分享的 content URI;为空时这个屏不支持图片分享。 */
