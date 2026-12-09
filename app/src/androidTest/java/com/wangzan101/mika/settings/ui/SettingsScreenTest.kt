@@ -1,7 +1,7 @@
 package com.wangzan101.mika.settings.ui
 
 import com.wangzan101.mika.core.device.shell.HelperRestart
-import com.wangzan101.mika.ChineseUi
+import com.wangzan101.mika.KoreanUi
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -43,7 +43,7 @@ import com.wangzan101.mika.ui.clickInDialog
 
 @RunWith(AndroidJUnit4::class)
 class SettingsScreenTest {
-    @get:Rule(order = Int.MIN_VALUE) val chinese = ChineseUi()
+    @get:Rule(order = Int.MIN_VALUE) val chinese = KoreanUi()
 
     @get:Rule val compose = createComposeRule()
 
