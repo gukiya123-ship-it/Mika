@@ -17,7 +17,6 @@
     <string name="calls_summary_pending">Pending</string>
     <string name="calls_summary_done">Done</string>
     <string name="calls_summary_unknown">Unknown</string>
-    <string name="app_name" translatable="false">Maka</string>
     <string name="a11y_service_description">This system permission lets Maka read and operate what\'s on any screen. Maka uses it only on its own virtual screen to do the tasks you give it, and acts on your main screen only when you hand it a task there.</string>
     <string name="channel_attention">Needs you</string>
     <string name="takeover_title">Needs you</string>
@@ -185,26 +184,4 @@
     <string name="desk_task_not_started">The task never started. Open Maka and try again.</string>
     <string name="sheet_no_matches">No matches</string>
     <!-- Maka extension features: widgets, tile, hotword, OTP card. Not translated. -->
-    <string name="widget_quick_ask_hint" translatable="false">Ask anything</string>
-    <string name="widget_quick_ask_mic" translatable="false">Ask by voice</string>
-    <string name="widget_quick_ask_desc" translatable="false">Ask right from the home screen</string>
-    <string name="widget_brief_title" translatable="false">Today\'s brief</string>
-    <string name="widget_brief_hint" translatable="false">Tap to get today\'s brief</string>
-    <string name="widget_brief_desc" translatable="false">Today\'s brief card</string>
-    <string name="widget_brief_prompt" translatable="false">Put together today\'s brief</string>
-    <string name="tile_quick_ask" translatable="false">Maka</string>
-    <string name="hotword_notification_listening" translatable="false">Listening for the wake word</string>
-    <string name="hotword_notification_heard" translatable="false">Heard you. Opening voice chat.</string>
-    <string name="hotword_channel" translatable="false">Wake word</string>
-    <string name="hotword_stop" translatable="false">Stop listening</string>
-    <string name="hotword_settings_title" translatable="false">Wake word</string>
-    <string name="hotword_settings_hint" translatable="false">Listens for your wake word even with the screen off and opens voice chat. Only listens quietly until it hears you; what it hears never leaves the phone.</string>
-    <string name="hotword_phrases" translatable="false">Wake words</string>
-    <string name="hotword_phrases_hint" translatable="false">One per line, e.g. Maka</string>
-    <string name="hotword_screen_off" translatable="false">Listen with the screen off too</string>
-    <string name="hotword_announce" translatable="false">Show a notification when it hears you</string>
-    <string name="otp_card_title" translatable="false">Latest verification code</string>
-    <string name="otp_card_copy" translatable="false">Copy</string>
-    <string name="otp_card_close" translatable="false">Dismiss</string>
-    <string name="otp_card_from" translatable="false">%1$s · %2$s</string>
 </resources>
