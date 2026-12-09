@@ -1,6 +1,6 @@
 package com.wangzan101.mika.task.ui
 
-import com.wangzan101.mika.ChineseUi
+import com.wangzan101.mika.KoreanUi
 import androidx.compose.foundation.layout.Column
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -20,7 +20,7 @@ import org.junit.runner.RunWith
 /** 「查看过程」顶上的小结一行和开发者选项里的运行统计页(不用真机任务)。 */
 @RunWith(AndroidJUnit4::class)
 class RunMetricsUiTest {
-    @get:Rule(order = Int.MIN_VALUE) val chinese = ChineseUi()
+    @get:Rule(order = Int.MIN_VALUE) val chinese = KoreanUi()
 
     @get:Rule val compose = createComposeRule()
 
