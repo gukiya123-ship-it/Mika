@@ -36,7 +36,7 @@ private const val MIN_STEPS = 1
 private const val MAX_STEPS = 20
 private const val EXPECT_MAX = 200
 /** 第二步起,判定和执行前等界面稳定的上限(与动作自带屏幕相同)。 */
-private const val SETTLE_MS = 1500L
+private const val SETTLE_MS = 1100L
 /** 一步的等待条件(都可不给);expect 是旧写法,意思从「做完看一眼」变成「等到出现」。 */
 private const val EXPECT = "expect"
 private const val EXPECT_GONE = "expect_gone"
