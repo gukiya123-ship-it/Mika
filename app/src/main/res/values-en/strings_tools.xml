@@ -93,6 +93,4 @@
     <string name="tool_sms_send">Send text message</string>
     <string name="tool_take_user_app">Take over the app on your screen</string>
     <string name="tool_present_to_user">Put the app back on your screen</string>
-    <string name="tool_clipboard_read" translatable="false">Read clipboard</string>
-    <string name="tool_clipboard_write" translatable="false">Copy to clipboard</string>
 </resources>
