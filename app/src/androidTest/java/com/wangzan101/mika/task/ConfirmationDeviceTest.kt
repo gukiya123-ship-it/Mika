@@ -1,7 +1,7 @@
 package com.wangzan101.mika.task
 
 import org.junit.Rule
-import com.wangzan101.mika.ChineseUi
+import com.wangzan101.mika.KoreanUi
 import com.wangzan101.mika.DeviceTaskState
 import android.app.Notification
 import android.app.NotificationManager
@@ -37,7 +37,7 @@ import com.wangzan101.mika.task.TaskEnvironment
  */
 @RunWith(AndroidJUnit4::class)
 class ConfirmationDeviceTest {
-    @get:Rule(order = Int.MIN_VALUE) val chinese = ChineseUi()
+    @get:Rule(order = Int.MIN_VALUE) val chinese = KoreanUi()
 
     private val context: Context = InstrumentationRegistry.getInstrumentation().targetContext
     private lateinit var shell: IMikaShell
