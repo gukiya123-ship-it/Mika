@@ -59,6 +59,8 @@ class ToolLabels(tools: () -> ToolIndex = ::knownTools, legacy: () -> LegacyName
             Verb.AddCalendarEvent to R.string.tool_add_calendar_event,
             Verb.BulkAddCalendarEvents to R.string.tool_calendar_bulk_insert,
             Verb.SetWheel to R.string.tool_set_wheel,
+            Verb.ClipboardRead to R.string.tool_clipboard_read,
+            Verb.ClipboardWrite to R.string.tool_clipboard_write,
             Verb.PhoneFind to R.string.tool_scroll_find,
             Verb.WaitFor to R.string.tool_wait_condition,
             Verb.PhoneEvent to R.string.tool_wait_event,
