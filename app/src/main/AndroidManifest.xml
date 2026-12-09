@@ -85,6 +85,13 @@
     <uses-permission
         android:name="android.permission.WRITE_SECURE_SETTINGS"
         tools:ignore="ProtectedPermissions" />
+    <!-- 다른 앱 위에 그리기: 호출어로 부를 때 화면이 꺼져 있어도 Mika를 바로 띄우고,
+         Mika가 누르는 자리를 화면에 표시하는 데 쓴다. -->
+    <uses-permission
+        android:name="android.permission.SYSTEM_ALERT_WINDOW"
+        tools:ignore="ProtectedPermissions" />
+    <!-- 호출어 대기: 화면이 꺼진 채로 마이크를 오래 잡을 때의 배터리 최적화 예외 안내용 -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
 
     <!-- 对话页附件可以拍照(走系统相机),声明用到相机、但不是必需:没有相机的设备照常安装。
          有的系统按 APK 特征给应用分类,不声明时 Mika 可能被当成游戏、限制刷新率;这条声明要留着 -->
@@ -163,6 +170,7 @@
         android:name=".MikaApp"
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:label="@string/app_name"
         android:localeConfig="@xml/locales_config"
@@ -608,6 +616,48 @@
             </intent-filter>
         </receiver>
         <receiver android:name=".task.TriggerAlarmReceiver" android:exported="false" />
+
+        <!-- 호출어 상시 대기: 켜져 있는 동안 마이크를 잡고 부르는 말을 듣는다(마이크형 전경 서비스). -->
+        <service
+            android:name=".hotword.HotwordService"
+            android:exported="false"
+            android:foregroundServiceType="microphone" />
+
+        <!-- 알림창 빠른 설정 타일: 누르면 Mika 음성 대화가 열린다. -->
+        <service
+            android:name=".widget.QuickAskTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_notification"
+            android:label="@string/tile_quick_ask"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <!-- 홈 화면 위젯: 빠른 질문(검색창)과 오늘 브리핑. -->
+        <receiver
+            android:name=".widget.QuickAskWidget"
+            android:exported="true"
+            android:label="@string/widget_quick_ask_desc">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_quick_ask_info" />
+        </receiver>
+        <receiver
+            android:name=".widget.TodayBriefWidget"
+            android:exported="true"
+            android:label="@string/widget_brief_desc">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_today_brief_info" />
+        </receiver>
 
         <!-- 外部脚本建任务的广播入口:对外开放(无权限),由「允许外部脚本建任务」开关 + 每分钟限流 + 来源标记把关 -->
         <receiver
