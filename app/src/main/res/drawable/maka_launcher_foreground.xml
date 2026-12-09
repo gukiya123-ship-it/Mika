@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Maka 런처 아이콘 앞면(108dp 적응형 레이어): 굵은 M 자 모양. Mika의 사각형 두 개와 확실히 다르게, 청록 바탕 위 흰 M. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFF7FBF9"
+        android:pathData="M31,72 L31,40 Q31,35 35.5,35 Q38.6,35 40.2,38 L54,58 L67.8,38 Q69.4,35 72.5,35 Q77,35 77,40 L77,72 Q77,76 73,76 Q69,76 69,72 L69,50 L57.6,67 Q54,72 50.4,67 L39,50 L39,72 Q39,76 35,76 Q31,76 31,72 Z" />
+</vector>
