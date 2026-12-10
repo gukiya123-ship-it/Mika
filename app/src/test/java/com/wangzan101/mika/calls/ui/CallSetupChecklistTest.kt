@@ -20,21 +20,21 @@ class CallSetupChecklistTest {
         val lockNote = "Lock screen note."
         val state = CallRuntimeState(backgroundStandbyBlockedReason = CallMsg.STANDBY_ALLOW_NOTIFICATIONS())
 
-        withTexts("values", "en") {
+        withTexts("values-en", "en") {
             assertEquals(
                 "Allow background standby notifications\n$lockNote",
+                callBackgroundStandbyNote(state, lockNote),
+            )
+        }
+        withTexts("values", "ko") {
+            assertEquals(
+                "백그라운드 대기 알림을 허용하세요\n$lockNote",
                 callBackgroundStandbyNote(state, lockNote),
             )
         }
         withTexts("values-ja", "ja") {
             assertEquals(
                 "バックグラウンド待機の通知を許可してください\n$lockNote",
-                callBackgroundStandbyNote(state, lockNote),
-            )
-        }
-        withTexts("values-zh", "zh") {
-            assertEquals(
-                "请允许后台待命通知\n$lockNote",
                 callBackgroundStandbyNote(state, lockNote),
             )
         }
@@ -46,7 +46,7 @@ class CallSetupChecklistTest {
             backgroundStandbyStarting = true,
             backgroundStandbyBlockedReason = CallMsg.STANDBY_ALLOW_NOTIFICATIONS(),
         )
-        withTexts("values", "en") {
+        withTexts("values-en", "en") {
             assertEquals(lockNote, callBackgroundStandbyNote(starting, lockNote))
             assertEquals(lockNote, callBackgroundStandbyNote(CallRuntimeState(), lockNote))
         }
