@@ -220,10 +220,10 @@
   跑完后整段报告显示在页上,「复制报告」只复制;「去 GitHub 反馈」复制报告并打开新建问题页,选好设备反馈模板 `.github/ISSUE_TEMPLATE/device-report.yml`、只预填标题(`[兼容性] Android 版本 型号`),报告由用户粘贴,不放进地址(地址有长度上限)。
   真机上整套跑一遍的测试是 `SelfCheckDeviceTest`。
 - **首次上手**:欢迎(`app/setup/ui/WelcomeScreen.kt`)→ 配置模型 → 手机操作(`PhoneSetupScreen`,编号清单,可跳过;连接成功后清单保留、全部打勾,顶上一行「已经设置好了」,底部主按钮「开始使用」,点了才进对话,从设置进来的是「完成」)。走哪几步由 `Onboarding`(`app/setup/ui/Onboarding.kt`)按「看过没有」判断:还没有主模型、也没在上手流程里配过模型时才走前两步(已配过模型的直接跳过);手机操作沿用原来的判断(系统够新、还没就绪、引导没看过)。
-- **界面语言**(`app/i18n/`):界面文字都是安卓字符串资源,共 10 套界面语言:英文是默认(`res/values/`),简体中文在 `res/values-zh/`,繁体中文在 `res/values-b+zh+Hant/`(安卓按文字体系匹配,`values-zh` 对繁体系统不生效),另有阿拉伯语、日语、韩语、西班牙语、葡萄牙语、俄语、印尼语(`values-ar`、`values-ja`、`values-ko`、`values-es`、`values-pt`、`values-ru`、`values-in`;印尼语沿用安卓的旧语言代码 in)。
+- **界面语言**(`app/i18n/`):界面文字都是安卓字符串资源,共 12 套界面语言:韩语是默认(`res/values/`),英语在 `res/values-en/`,中文界面已去掉(中文标签按韩语显示),另阿拉伯语、波斯语、日语、西班牙语、葡萄牙语、俄语、印尼语、土耳其语、越南语(`values-ar`、`values-fa`、`values-ja`、`values-es`、`values-pt`、`values-ru`、`values-in`、`values-tr`、`values-vi`;印尼语沿用安卓的旧语言代码 in)。
   各份条目和英文一一对应(`StringResourcesTest` 核对条目、占位符、各语言复数要写的数量词,繁体对照简体,以及英文和不用汉字的语言里没留下中文),所以系统是这些语言时显示对应的译文、其他语言的系统显示英文。
   设置 ›「语言」可选跟随系统或其中一种(`AppLanguage`;各项名字用它自己的语言写,「跟随系统」按当前语言写;语言标签是 zh-Hans、zh-Hant、ar、en、ja、ko、es、pt、ru、id,中文以外按语言代码认、不看地区,安卓 Locale 给的旧代码 in 等先换成现行代码再比,中文标签没写文字体系时按 ICU 的 `ULocale.addLikelySubtags` 补出来,Hant 是繁体、别的中文是简体,以前选「中文」存下的 zh-Hans 是简体中文):安卓 13 起交给系统的「应用语言」(`LocaleManager`,清单里 `android:localeConfig` 列出这些语言,系统设置里能改的是同一个值,系统负责记住和重建界面);安卓 11、12 记在本地,经 `AppLanguage.wrap` 套到各 Activity 的 `attachBaseContext` 和悬浮胶囊的 Compose 宿主,换了之后重建当前界面。
-  Compose 里直接用 `stringResource`;界面以外算文字的地方(状态文案、通知、任务服务、胶囊的数据、工具的说法)用 `tr` / `trPlural`(`app/i18n/UiText.kt`),取的是按 App 语言的资源,JVM 单测里换成直接读资源文件的 `ResFileTexts`(断言中文的测试装 `ChineseTexts`,真机测试用 `ChineseUi` 临时把应用语言换成简体中文)。
+  Compose 里直接用 `stringResource`;界面以外算文字的地方(状态文案、通知、任务服务、胶囊的数据、工具的说法)用 `tr` / `trPlural`(`app/i18n/UiText.kt`),取的是按 App 语言的资源,JVM 单测里换成直接读资源文件的 `ResFileTexts`(断言中文的测试装 `ChineseTexts`,读的是只留在测试资源里的旧中文原文;真机测试用 `KoreanUi` 把界面语言固定在韩语)。
   数量用复数资源,日期、星期、月份按 `uiLocale()` 写。
   工具的说法以工具声明里的中文 label 为键查资源(`ToolLabels.TOOL_LABELS`)。
   只翻界面:内置的 App 知识、技能、提示词照旧是中文;模型写的回答、提问、标题跟着用户说话的语言。
