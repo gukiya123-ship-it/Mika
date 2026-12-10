@@ -14,7 +14,7 @@ import java.util.Locale
 
 class CallMsgTest {
     private val folders = listOf(
-        "values" to "en", "values-zh" to "zh", "values-b+zh+Hant" to "zh-Hant", "values-ja" to "ja", "values-ko" to "ko",
+        "values" to "ko", "values-en" to "en", "values-ja" to "ja", "values-ko" to "ko",
         "values-es" to "es", "values-pt" to "pt", "values-ru" to "ru", "values-ar" to "ar", "values-fa" to "fa",
         "values-tr" to "tr", "values-in" to "in", "values-vi" to "vi",
     )
@@ -48,7 +48,7 @@ class CallMsgTest {
         val record = CallRecord("id", null, CallDirection.OUTGOING, 1, 2, text.model, emptyList(), resultText = text)
         val decoded = Json.decodeFromString<CallRecord>(Json.encodeToString(record))
         assertEquals(text, decoded.resultText)
-        val english = withTexts("values", "en") { decoded.resultDisplay() }
+        val english = withTexts("values-en", "en") { decoded.resultDisplay() }
         val japanese = withTexts("values-ja", "ja") { decoded.resultDisplay() }
         assertTrue(english, english.contains("Hung up by you"))
         assertFalse(english.contains("用户挂断"))
@@ -59,7 +59,7 @@ class CallMsgTest {
         val known = CallRecord("id", null, CallDirection.INCOMING, 1, 2, "对方占线，通话已结束", emptyList())
         val unknown = CallRecord("id", null, CallDirection.INCOMING, 1, 2, "一句没有码的旧原话", emptyList())
         assertNull(known.resultText)
-        withTexts("values", "en") {
+        withTexts("values-en", "en") {
             assertEquals("Line busy · call ended", known.resultDisplay())
             assertEquals("一句没有码的旧原话", unknown.resultDisplay())
         }
