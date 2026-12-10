@@ -17,7 +17,7 @@ import java.util.Locale
 
 class TaskFailureCopyTest {
     private val folders = listOf(
-        "values" to "en", "values-zh" to "zh", "values-b+zh+Hant" to "zh-Hant", "values-ja" to "ja", "values-ko" to "ko",
+        "values" to "ko", "values-en" to "en", "values-ja" to "ja", "values-ko" to "ko",
         "values-es" to "es", "values-pt" to "pt", "values-ru" to "ru", "values-ar" to "ar", "values-fa" to "fa",
         "values-tr" to "tr", "values-in" to "in", "values-vi" to "vi",
     )
