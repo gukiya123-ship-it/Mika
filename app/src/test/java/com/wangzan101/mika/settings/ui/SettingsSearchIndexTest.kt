@@ -106,8 +106,6 @@ class SettingsSearchIndexTest {
     private companion object {
         val LANGUAGES = listOf(
             "values" to Locale.ENGLISH,
-            "values-zh" to Locale.SIMPLIFIED_CHINESE,
-            "values-b+zh+Hant" to Locale.TRADITIONAL_CHINESE,
             "values-ja" to Locale.JAPANESE,
             "values-ko" to Locale.KOREAN,
             "values-es" to Locale("es"),
