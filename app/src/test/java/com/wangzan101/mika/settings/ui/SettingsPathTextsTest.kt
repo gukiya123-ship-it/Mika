@@ -60,7 +60,7 @@ class SettingsPathTextsTest {
         val SYSTEM_SETTINGS_PATHS = setOf("notif_footer", "heads_up_path", "phone_step_dev_body", "phone_trouble_dev")
 
         /** 页面名后面可以紧跟着字的语言:中日文词间不空格,韩文、土耳其文把助词/词尾直接接在名字后面。 */
-        val GLUED_LANGUAGES = setOf("values-zh", "values-b+zh+Hant", "values-ja", "values-ko", "values-tr")
+        val GLUED_LANGUAGES = setOf("values-ja", "values-ko", "values-tr")
 
         val LANGUAGES = listOf(
             "values" to Locale.ENGLISH,
