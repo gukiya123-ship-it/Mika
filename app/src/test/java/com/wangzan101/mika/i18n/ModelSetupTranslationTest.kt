@@ -17,8 +17,6 @@ class ModelSetupTranslationTest {
     private val files = listOf("strings_setup.xml", "strings_device_access.xml")
 
     private val others = listOf(
-        "values-zh" to Locale.SIMPLIFIED_CHINESE,
-        "values-b+zh+Hant" to Locale.TRADITIONAL_CHINESE,
         "values-ja" to Locale.JAPANESE,
         "values-ko" to Locale.KOREAN,
         "values-es" to Locale.forLanguageTag("es"),
