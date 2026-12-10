@@ -8,9 +8,7 @@ cd "$(dirname "$0")/.."
 PY="${PYTHON:-python3}"
 
 core() {
-  # 임시(정리용): 골든·스냅샷을 다시 만들어 로그로 내보낸다. 쓰고 나면 되돌린다.
-  UPDATE_GOLDEN=1 ./gradlew :core:cleanTest :core:test --stacktrace -PupdateSnapshots || true
-  "$PY" tools/regen_dump.py || true
+  ./gradlew :core:test --stacktrace
 }
 
 cli() {
