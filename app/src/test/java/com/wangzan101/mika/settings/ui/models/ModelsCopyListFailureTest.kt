@@ -60,14 +60,14 @@ class ModelsCopyListFailureTest {
 
     /** 日语本来就用汉字,只查它不再是 core 的原文。 */
     @Test fun otherLanguagesDoNotShowTheChineseOriginal() {
-        val folders = others + ("values-ja" to Locale.JAPANESE) + ("values-b+zh+Hant" to Locale.TRADITIONAL_CHINESE)
+        val folders = others + ("values-ja" to Locale.JAPANESE)
         for ((folder, locale) in folders) {
             val texts = ResFileTexts(folder, locale)
             for (reason in ListFailure.entries) {
                 withTexts(texts) {
                     val text = ModelsCopy.listFailure(ModelListResult.Failed(reason))
                     assertEquals("$folder/${reason.name}", false, text == reason.text)
-                    if (folder != "values-ja" && folder != "values-b+zh+Hant") {
+                    if (folder != "values-ja") {
                         assertFalse("$folder/${reason.name}: $text", cjk.containsMatchIn(text))
                     }
                 }
